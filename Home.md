@@ -1,0 +1,25 @@
+## Setup from scratch
+
+### Raspberry pi
+1. Install Raspberry Pi OS Lite via [Raspberry pi imager](https://www.youtube.com/watch?v=ntaXWS8Lk34).
+    * Enable SSH and set a username/password.
+    * Configure Wireless LAN.
+1. SSH into the pi: `ssh <username>@<ip-address>` 
+    * Find raspberry pi's IP: `arp -na | grep "b8:27:eb\|dc:a6:32"`.
+    * In case of MITM attack warning: `ssh-keygen -R <ip-address>`.
+1. Install [Docker](https://docs.docker.com/engine/install/raspbian/#install-using-the-repository) (Raspbian version).
+1. Install Homeassistant container [via Docker compose](https://www.home-assistant.io/installation/raspberrypi#docker-compose).
+    * Follow the guide through exposing Zigbee components in Docker compose.
+    * may need `sudo`.
+
+### Home Assistant
+1. Visit `http://<ip-address>:8123/config/integrations/dashboard`.
+    * Sonoff Zigbee 3.0 should be auto-detected and ready to be configured. 
+    * `sudo docker compose restart -d` if Integration is not visible.
+1. Visit `http://<ip-address>:8123/config/devices/dashboard`.
+    *  Put Zigbee switch in pairing mode
+    *  Add it via "Add device"
+1. Visit`http://<ip-address>:8123/developer-tools/state`.
+    * Get the switch entity ID e.g. `switch.innr_sp_220_switch`.
+    * This ID is needed by *adhan-homeassistant-pi*.
+
