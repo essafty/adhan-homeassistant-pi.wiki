@@ -1,5 +1,3 @@
-## Setup from scratch
-
 ### Raspberry pi
 1. Install Raspberry Pi OS Lite via [Raspberry pi imager](https://www.youtube.com/watch?v=ntaXWS8Lk34).
     * Enable SSH and set a username/password.
