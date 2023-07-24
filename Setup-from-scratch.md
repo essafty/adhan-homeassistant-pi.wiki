@@ -8,11 +8,11 @@
 1. Install [Docker](https://docs.docker.com/engine/install/raspbian/#install-using-the-repository) (Raspbian version).
 1. Install Homeassistant container [via Docker compose](https://www.home-assistant.io/installation/raspberrypi#docker-compose).
     * Follow the guide through exposing Zigbee components in Docker compose.
-    * may need `sudo`.
+    * May need `sudo`.
 
 ### Home Assistant
 1. Visit `http://<ip-address>:8123/config/integrations/dashboard`.
-    * Sonoff Zigbee 3.0 should be auto-detected and ready to be configured. 
+    * Sonoff Zigbee 3.0 (antenna Integration) should be auto-detected and ready to be configured. 
     * `sudo docker compose restart -d` if Integration is not visible.
 1. Visit `http://<ip-address>:8123/config/devices/dashboard`.
     *  Put Zigbee switch in pairing mode
