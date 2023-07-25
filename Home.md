@@ -21,5 +21,9 @@
     *  Add it via "Add device"
 1. Visit`http://<ip-address>:8123/developer-tools/state`.
     * Get the switch entity ID e.g. `switch.innr_sp_220_switch`.
-    * This ID is needed by *adhan-homeassistant-pi*.
+    * **This ID is needed by *adhan-homeassistant-pi***.
+1. Visit `http://<ip-address>:8123/profile`
+    * In "Long-Lived Access Tokens", create a new token.
+    * **This Token is needed by *adhan-homeassistant-pi***.
 
+### Adhan-homeassistant-pi
