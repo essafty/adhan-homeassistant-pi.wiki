@@ -10,25 +10,30 @@ This is one way to setup the Raspberry Pi. You will need a Micro SD Card Reader.
     * Find raspberry pi's IP: `arp -na | grep "b8:27:eb\|dc:a6:32"`.
     * In case of MITM attack warning: `ssh-keygen -R <ip-address>`.
 1. Install [Docker](https://docs.docker.com/engine/install/raspbian/#install-using-the-repository) (Raspbian version).
-1. Install Homeassistant container [via Docker compose](https://www.home-assistant.io/installation/raspberrypi#docker-compose).
-    * Follow the guide through exposing Zigbee components in Docker compose.
-    * In case of permission denied: `sudo`.
+1. Install and Run Homeassistant container(I use [Docker compose](https://www.home-assistant.io/installation/raspberrypi#docker-compose).
+    * Follow the guide through exposing Zigbee components.
 
 ### Home Assistant
+1. Visit `http://<ip-address>:8123` for initial setup.
 1. Visit `http://<ip-address>:8123/config/integrations/dashboard`.
     * Sonoff Zigbee 3.0 (antenna Integration) should be auto-detected and ready to be configured. 
     * `sudo docker compose restart -d` if Integration is not visible.
 1. Visit `http://<ip-address>:8123/config/devices/dashboard`.
-    *  Put Zigbee switch in pairing mode
-    *  Add it via "Add device"
+    *  Put Zigbee switch in pairing mode.
+    *  From Zigbee coordinator, "Add device via this device".
 1. Visit`http://<ip-address>:8123/developer-tools/state`.
     * Get the switch entity ID e.g. `switch.innr_sp_220_switch`.
     * **This ID is needed by *adhan-homeassistant-pi***.
+    * There will be multiple entities associated with our switch e.g. like switch.innr_sp_220_startup behavior. We are interested in entity ID with _switch suffix.
 1. Visit `http://<ip-address>:8123/profile`
     * In "Long-Lived Access Tokens", create a new token.
     * **This Token is needed by *adhan-homeassistant-pi***.
 
 ### Adhan-homeassistant-pi
-1. Clone the repo and build the dockerfile.
-    * `sudo docker build . --file Dockerfile --tag adhan-homeassistant-pi-image:latest`
-1. 
+* Clone the repo.
+    * open docker-compose.yml and change these 4 arguments.
+         * `switch_id`: from earlier e.g. `switch.innr_sp_220_switch`
+         * `homeassistant_ip`:  Home assistant IP with port e.g. `localhost:8123` or `192.168.178.58:8123/`
+         * `homeassistant_token`: long lived access token from earlier.
+         * `adhan_mp3_fpath`:  absolute path to adhan mp3 file.
+    * `sudo docker compose up -d`
