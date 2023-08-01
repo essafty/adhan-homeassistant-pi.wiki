@@ -29,6 +29,12 @@ This is one way to setup the Raspberry Pi. You will need a Micro SD Card Reader.
     * In "Long-Lived Access Tokens", create a new token.
     * **This Token is needed by *adhan-homeassistant-pi***.
 
+### Adhan MP3
+* Upload your Adhan mp3 file to the raspberry pi via (for example):
+    * `scp adhan.mp3 <username>@<ip-address>:/home/<username>/adhan-homeassistant-pi/`.
+    * In our example, `/home/<username>/adhan-homeassistant-pi/adhan.mp3` is our file path.
+    * **This file path is needed by *adhan-homeassistant-pi***.
+
 ### Adhan-homeassistant-pi
 * Clone the repo.
     * open docker-compose.yml and change these 4 arguments.
