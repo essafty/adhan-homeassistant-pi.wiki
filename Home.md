@@ -39,7 +39,7 @@ This is one way to setup the Raspberry Pi. You will need a Micro SD Card Reader.
 * Clone the repo.
     * open docker-compose.yml and change these 4 arguments.
          * `switch_id`: from earlier e.g. `switch.innr_sp_220_switch`
-         * `homeassistant_ip`:  Home assistant IP with port e.g. `localhost:8123` or `192.168.178.58:8123/`
+         * `homeassistant_ip`:  Home assistant IP with port e.g. `http://192.168.178.58:8123/`
          * `homeassistant_token`: long lived access token from earlier.
          * `adhan_mp3_fpath`:  absolute path to adhan mp3 file e.g. `/home/<username>/adhan-homeassistant-pi/adhan.mp3`
     * `sudo docker compose up -d`
