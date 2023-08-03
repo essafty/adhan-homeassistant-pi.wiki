@@ -10,7 +10,7 @@ This is one way to setup the Raspberry Pi. You will need a Micro SD Card Reader.
     * Find raspberry pi's IP: `arp -na | grep "b8:27:eb\|dc:a6:32"`.
     * In case of MITM attack warning: `ssh-keygen -R <ip-address>`.
 1. Install [Docker](https://docs.docker.com/engine/install/raspbian/#install-using-the-repository) (Raspbian version).
-1. Install and Run Homeassistant container(I use [Docker compose](https://www.home-assistant.io/installation/raspberrypi#docker-compose).
+1. Install and Run Homeassistant [container](https://www.home-assistant.io/installation/raspberrypi#docker-compose).
     * Follow the guide through exposing Zigbee components.
 
 ### Home Assistant
